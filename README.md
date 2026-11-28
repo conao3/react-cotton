@@ -1,4 +1,8 @@
-# Cotton
+<p align="center"><img src="docs/assets/banner.png" alt="Cotton: A drag-and-drop widget builder for making forms and layouts" width="880"></p>
+<p align="center"><strong>A drag-and-drop widget builder for making forms and layouts</strong></p>
+<p align="center"><a href="https://github.com/conao3/react-cotton/stargazers"><img src="https://img.shields.io/github/stars/conao3/react-cotton?style=flat" alt="GitHub stars"></a></p>
+<p align="center"><a href="#overview">Overview</a> | <a href="#getting-started">Getting Started</a> | <a href="#project-structure">Project Structure</a> | <a href="#license">License</a></p>
+<h1>Cotton</h1>
 
 A drag-and-drop widget builder built with Next.js, React Spectrum, and React Aria.
 
