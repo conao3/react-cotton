@@ -6,7 +6,15 @@ A drag-and-drop widget builder built with Next.js, React Spectrum, and React Ari
 
 Cotton provides a visual interface for building forms and layouts through an intuitive drag-and-drop system. The sidebar contains a collection of widgets that can be dragged onto the main content area to compose interfaces.
 
+<img src="images/main.png" width="840" alt="Cotton with the widget list on the left, Save and Discard buttons at the top, and an empty drop area">
+
+The screenshots show the dark theme with the built-in sample widgets.
+
 ### Available Widgets
+
+Drag a widget from the sidebar onto the drop area. The drop area shows the ID of the dropped widget, here `textbox`.
+
+<img src="images/drop.png" width="840" alt="Cotton after dropping the Textbox widget: the drop area shows textbox">
 
 - Label
 - Textbox
