@@ -40,8 +40,8 @@ Drag a widget from the sidebar onto the drop area. The drop area shows the ID of
 
 ### Prerequisites
 
-- Node.js 20.9 or later
-- pnpm 7.33.7
+- Node.js 26 or later
+- pnpm 12.21.0
 
 ### Installation
 
