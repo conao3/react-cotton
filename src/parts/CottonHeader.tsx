@@ -1,13 +1,20 @@
-import { Button, ButtonGroup, Flex, View } from "@adobe/react-spectrum";
+import { Button, ButtonGroup } from '@adobe/react-spectrum'
+import styles from '@/styles/Cotton.module.css'
 
-export default function CottonHeader() {
+type Props = {
+  isDirty: boolean
+  onSave: () => void
+  onDiscard: () => void
+}
+
+export default function CottonHeader({ isDirty, onSave, onDiscard }: Props) {
   return (
-    <Flex direction="row" gap="size-100">
-      <View backgroundColor="celery-700" flex />
+    <header className={styles.header}>
+      <h1>Cotton</h1>
       <ButtonGroup>
-        <Button variant="primary">Save</Button>
-        <Button variant="secondary">Discard</Button>
+        <Button variant="primary" isDisabled={!isDirty} onPress={onSave}>Save</Button>
+        <Button variant="secondary" isDisabled={!isDirty} onPress={onDiscard}>Discard</Button>
       </ButtonGroup>
-    </Flex>
+    </header>
   )
 }

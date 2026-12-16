@@ -1,47 +1,73 @@
-import React from "react";
-import { TextDropItem, View } from "@adobe/react-spectrum";
-import { useDrop } from "react-aria";
+import { useRef } from 'react'
+import { Button } from '@adobe/react-spectrum'
+import { useDrop } from 'react-aria'
+import { acceptsWidgetDrop, MAX_WIDGETS, readDroppedWidgets, WIDGET_LABELS } from './layout.mts'
+import type { Widget, WidgetId } from './layout.mts'
+import styles from '@/styles/Cotton.module.css'
 
-export default function CottonContent() {
-  const [dropped, setDropped] = React.useState<string>();
-  const ref = React.useRef(null);
+type Props = {
+  widgets: readonly Widget[]
+  onAdd: (ids: readonly WidgetId[]) => void
+  onMove: (key: number, offset: -1 | 1) => void
+  onRemove: (key: number) => void
+}
+
+export default function CottonContent({ widgets, onAdd, onMove, onRemove }: Props) {
+  const ref = useRef<HTMLDivElement>(null)
+  const isFull = widgets.length >= MAX_WIDGETS
   const { dropProps, isDropTarget } = useDrop({
     ref,
-    async onDrop(e) {
-      console.log(e);
-
-      // Only one item is supported for now
-      const item = e.items.find((item) => item.kind === 'text' && item.types.has('cotton-widget')) as TextDropItem;
-      if (item) {
-        const text = await item.getText('id');
-        setDropped(text);
-      }
-    }
-  });
+    getDropOperation: (types, operations) =>
+      acceptsWidgetDrop(types) && operations.includes('copy') ? 'copy' : 'cancel',
+    isDisabled: isFull,
+    async onDrop(event) {
+      const ids = await readDroppedWidgets(event.items)
+      if (ids.length) onAdd(ids)
+    },
+  })
 
   return (
-    <View
-      height="100%"
-      borderWidth="thin"
-      borderColor="dark"
-      borderRadius="regular"
-    >
+    <section aria-label="Form canvas">
+      <h2>Canvas</h2>
       <div
-        className="droparea"
-        ref={ref}
         {...dropProps}
+        ref={ref}
+        aria-label="Drop widgets here"
+        className={styles.dropArea}
+        data-active={isDropTarget}
       >
-        {dropped || 'Drop here'}
-        {isDropTarget ? "DropTarget" : null}
+        {isFull ? 'Canvas is full' : 'Drop here'}
       </div>
-
-      <style jsx={true}>
-        {`
-          .droparea {
-            height: 100%
-          }
-        `}
-      </style>
-    </View>
+      <p className={styles.count} role="status">
+        {widgets.length} {widgets.length === 1 ? 'widget' : 'widgets'}
+      </p>
+      {widgets.length > 0 && (
+        <ol className={styles.widgets}>
+          {widgets.map(({ id, key }, index) => {
+            const label = WIDGET_LABELS[id]
+            const itemName = label + ' ' + (index + 1)
+            return (
+              <li className={styles.widget} key={key} data-widget={id}>
+                <span>{label}</span>
+                <div className={styles.actions}>
+                  <Button variant="secondary" onPress={() => onMove(key, -1)}
+                    isDisabled={index === 0} aria-label={'Move ' + itemName + ' up'}>
+                    Up
+                  </Button>
+                  <Button variant="secondary" onPress={() => onMove(key, 1)}
+                    isDisabled={index === widgets.length - 1} aria-label={'Move ' + itemName + ' down'}>
+                    Down
+                  </Button>
+                  <Button variant="secondary" onPress={() => onRemove(key)}
+                    aria-label={'Remove ' + itemName}>
+                    Remove
+                  </Button>
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+      )}
+    </section>
   )
 }
