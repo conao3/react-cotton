@@ -45,7 +45,7 @@ Use **Up**, **Down**, and **Remove** to edit the ordered layout. The canvas hold
 ### Prerequisites
 
 - Node.js 26 or later
-- pnpm 12.26.0
+- pnpm 12.9.0
 
 ### Installation
 
